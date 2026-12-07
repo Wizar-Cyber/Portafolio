@@ -69,7 +69,7 @@ const AIStack = () => {
                   className="group flex items-center gap-2 rounded-md border border-flow-border bg-flow-bg px-3 py-2 transition-colors duration-150 hover:border-flow-accent/50"
                 >
                   <span className="grid h-[18px] w-[18px] place-items-center text-flow-accent">
-                    {Icon && <Icon />}
+                    {Icon && <Icon aria-hidden="true" focusable="false" />}
                   </span>
                   <span className="font-mono text-xs text-flow-muted transition-colors group-hover:text-flow-text">
                     {name}

@@ -8,6 +8,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 
 const FILTERS = [
   { key: "all", labelKey: "projects.filters.all" },
+  { key: "data", labelKey: "projects.filters.data" },
   { key: "ai", labelKey: "projects.filters.ai" },
   { key: "ml", labelKey: "projects.filters.ml" },
   { key: "client", labelKey: "projects.filters.client" },
@@ -16,6 +17,11 @@ const FILTERS = [
 
 const filterMap = {
   all: () => true,
+  data: (project) =>
+    project.type?.toLowerCase().includes("data engineering") ||
+    project.tags?.some((tag) =>
+      ["etl", "spark", "airflow", "postgresql", "synthetic-data"].includes(tag.name)
+    ),
   ai: (project) => project.type?.toLowerCase().includes("ai"),
   ml: (project) =>
     project.type?.toLowerCase().includes("ml") ||
@@ -27,13 +33,14 @@ const filterMap = {
 };
 
 const visualContent = {
+  procurement: { title: "SAM.gov ETL", metric: "ETL", chips: ["ingest", "transform", "alerts"] },
   gmail: { title: "AI Inbox", metric: "RAG", chips: ["mail", "ctx", "reply"] },
   pipeline: { title: "Video Flow", metric: "n8n", chips: ["video", "audio", "post"] },
   cantrack: { title: "Lead Score", metric: "92", chips: ["scrape", "score", "reply"] },
   crm: { title: "Field Route", metric: "200+", chips: ["lead", "map", "visit"] },
   pet: { title: "Clinic OS", metric: "RBAC", chips: ["citas", "historia", "pqrs"] },
   smartflow: { title: "Automation", metric: "AI", chips: ["lead", "flow", "data"] },
-  desercion: { title: "At-Risk ML", metric: "F1", chips: ["students", "predict", "score"] },
+  desercion: { title: "Retention ML", metric: "AUC", chips: ["synthetic", "review", "model"] },
   avatar: { title: "Campus AI", metric: "RAG", chips: ["ask", "retrieve", "answer"] },
   n8nauto: { title: "AI Workflow", metric: "n8n", chips: ["extract", "gpt", "whatsapp"] },
 };
@@ -283,41 +290,29 @@ const ProjectCard = ({ project, t, isActive, onToggle }) => {
   };
 
   return (
-    <motion.div
-      ref={cardRef}
-      layout
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      onMouseMove={handleMouseMove}
-      role="button"
-      tabIndex={0}
-      transition={{ duration: 0.35, ease: "easeInOut" }}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-flow-surface transition-colors duration-200 cursor-pointer ${
-        isFeatured
-          ? "border-flow-accent/40 shadow-amber-sm"
-          : "border-flow-border hover:border-flow-accent/30 hover:shadow-[0_4px_24px_rgba(240,165,0,0.08)]"
-      }`}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: "radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(240,165,0,0.06), transparent 60%)" }}
-      />
+    <article className="relative h-full">
+      <motion.div
+        ref={cardRef}
+        layout
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+        onMouseMove={handleMouseMove}
+        role="button"
+        tabIndex={0}
+        aria-expanded={isActive}
+        transition={{ duration: 0.35, ease: "easeInOut" }}
+        className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-flow-surface transition-colors duration-200 cursor-pointer ${
+          isFeatured
+            ? "border-flow-accent/40 shadow-amber-sm"
+            : "border-flow-border hover:border-flow-accent/30 hover:shadow-[0_4px_24px_rgba(240,165,0,0.08)]"
+        }`}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: "radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(240,165,0,0.06), transparent 60%)" }}
+        />
 
-      <ProjectVisual type={visual} />
-
-      {source_code_link && (
-        <a
-          href={source_code_link} target="_blank" rel="noreferrer"
-          aria-label={t("alt.sourceCode")}
-          onClick={(e) => e.stopPropagation()}
-          className="absolute right-3 top-3 z-20 grid h-8 w-8 place-items-center rounded-full border border-flow-accent/30 bg-flow-bg/85 text-flow-text backdrop-blur transition-colors hover:border-flow-accent hover:text-flow-accent"
-        >
-          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.230.957-.266 1.983-.399 3.003-.404 1.020.005 2.047.138 3.006.404 2.291-1.552 3.297-1.230 3.297-1.230.653 1.653.242 2.874.118 3.176.770.840 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.430.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-          </svg>
-        </a>
-      )}
-
+        <ProjectVisual type={visual} />
       <div className="relative flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap gap-1.5">
           {type && <span className="rounded border border-flow-accent/30 bg-flow-bg px-2 py-0.5 font-mono text-[10px] text-flow-accent">{type}</span>}
@@ -366,7 +361,21 @@ const ProjectCard = ({ project, t, isActive, onToggle }) => {
           </div>
         </motion.div>
       </div>
-    </motion.div>
+      </motion.div>
+      {source_code_link && (
+        <a
+          href={source_code_link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${t("projects.sourceCode")} ${t(nameKey)}`}
+          className="absolute right-3 top-3 z-20 grid h-8 w-8 place-items-center rounded-full border border-flow-accent/30 bg-flow-bg/85 text-flow-text backdrop-blur transition-colors hover:border-flow-accent hover:text-flow-accent"
+        >
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.230.957-.266 1.983-.399 3.003-.404 1.020.005 2.047.138 3.006.404 2.291-1.552 3.297-1.230 3.297-1.230.653.653.242 2.874.118 3.176.770.840 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.430.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+        </a>
+      )}
+    </article>
   );
 };
 

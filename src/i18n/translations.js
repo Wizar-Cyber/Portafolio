@@ -1,6 +1,10 @@
 export const translations = {
   es: {
+    "nav.main": "Navegación principal",
+    "nav.menu": "Abrir menú",
+    "nav.toggleLanguage": "Cambiar idioma",
     "nav.about": "Sobre mí",
+    "nav.experience": "Experiencia",
     "nav.education": "Formación",
     "nav.work": "Proyectos",
     "nav.certifications": "Certificaciones",
@@ -8,9 +12,8 @@ export const translations = {
     "nav.contact": "Contacto",
 
     "hero.greeting": "Hola, soy",
-    "hero.subtitle1": "Ingeniero de software enfocado en desarrollo web.",
-    "hero.subtitle2": "Interesado en IA y machine learning.",
-    "hero.bio": "Construyo sistemas inteligentes con IA, datos y software robusto.",
+    "hero.subtitle1": "Ingeniero de Software",
+    "hero.subtitle2": "IA · Machine Learning · Data Engineering",
     "hero.downloadCv": "Descargar CV",
     "hero.available": "Disponible",
     "hero.photoPlaceholder": "Tu foto",
@@ -18,8 +21,9 @@ export const translations = {
     "about.sub": "Introducción",
     "about.title": "Resumen.",
     "about.body":
-      "Oriento mi perfil a inteligencia artificial aplicada, machine learning y data science. Construyo sistemas que combinan modelos, datos e interfaces web para convertir información dispersa en decisiones, predicciones y productos usables. Trabajo de punta a punta: análisis de datos, backend, APIs de IA, frontend y despliegue.",
+      "Soy Reiber Lozano, Ingeniero de Software e Ingeniero de Datos en Accenture Colombia. Me enfoco en ingesta, transformación, calidad y gobierno de datos con Python, Spark SQL, AWS y Airflow. También desarrollo soluciones de inteligencia artificial y machine learning aplicadas a productos de datos.",
 
+    "services.dataEngineering": "Ingeniería de datos",
     "services.softwareEngineering": "Ingeniería de software",
     "services.frontend": "Desarrollo Frontend",
     "services.backend": "Desarrollo Backend",
@@ -27,16 +31,41 @@ export const translations = {
 
     "work.sub": "Mi trabajo",
     "work.title": "Proyectos.",
-    "tech.title": "Tecnologías.",
-    "aistack.sub": "Machine Learning & Data Science",
-    "aistack.title": "Stack de IA",
-    "aistack.body": "Mi foco es construir soluciones de IA con bases sólidas de datos: limpieza, análisis, embeddings, RAG, modelos supervisados, APIs de inferencia y dashboards que permitan evaluar resultados.",
+    "experience.sub": "Trayectoria",
+    "experience.title": "Experiencia profesional.",
+    "experience.accenture.title": "Ingeniero de Datos",
+    "experience.accenture.organization": "Accenture Colombia · Medellín",
+    "experience.accenture.period": "Julio 2026 – actualidad",
+    "experience.accenture.description":
+      "Participo en iniciativas empresariales de ingeniería de datos y gobierno de datos en la nube.",
+    "experience.accenture.point1":
+      "Desarrollo flujos de ingesta y transformación con Python y Spark SQL, y participo en la orquestación con Apache Airflow (MWAA).",
+    "experience.accenture.point2":
+      "Trabajo con servicios de AWS para catálogo y gobierno de datos, monitoreo y operación de pipelines.",
+    "experience.accenture.point3":
+      "Colaboro en pruebas, documentación, aclaración de requerimientos y transferencia de conocimiento.",
+    "experience.smartflow.title": "Ingeniería de Datos y Automatización",
+    "experience.smartflow.organization": "Smart Flow · proyectos",
+    "experience.smartflow.period": "Enero 2025 – actualidad",
+    "experience.smartflow.description":
+      "Diseño automatizaciones y flujos de datos para reducir tareas manuales e integrar servicios.",
+    "experience.smartflow.point1":
+      "Construí procesos ETL con Python y n8n para extraer, clasificar y cargar información en PostgreSQL.",
+    "experience.smartflow.point2":
+      "Integré APIs REST, webhooks y la API de ChatGPT con WhatsApp Business.",
+    "tech.sub": "Especialidad principal",
+    "tech.title": "Ingeniería de Datos y Tecnologías.",
+    "tech.dataEngineeringLabel": "Ingesta, ETL, orquestación y gobierno de datos",
+    "tech.supportingLabel": "Desarrollo de software complementario",
+    "aistack.sub": "Especialización complementaria",
+    "aistack.title": "Machine Learning e IA Aplicada",
+    "aistack.body": "Complemento la ingeniería de datos con analítica y aprendizaje automático: preparación de datasets, evaluación de modelos, RAG y APIs de inferencia, con atención a la calidad y trazabilidad de los resultados.",
     "aistack.workflow.modeling": "Modelado y evaluación",
     "aistack.workflow.rag": "RAG y embeddings",
     "aistack.workflow.analytics": "Análisis y visualización de datos",
     "aistack.workflow.deployment": "APIs de inferencia y despliegue",
     "work.body":
-      "Una selección de sistemas reales y productos propios donde aplico IA, análisis de datos, RAG, enriquecimiento de información y plataformas full-stack. Cada card resume el problema, el stack y el impacto técnico o de negocio.",
+      "Proyectos de ingeniería de datos y analítica: ingesta desde APIs, procesos ETL, calidad de datos, orquestación y productos que convierten información en herramientas de negocio. La IA y el desarrollo full-stack complementan esta especialidad.",
 
     "contact.sub": "Hablemos",
     "contact.title": "Contacto.",
@@ -83,8 +112,11 @@ export const translations = {
     "alt.projectImage": "Imagen del proyecto",
     "alt.sourceCode": "Código fuente",
     "alt.feedback": "Comentario de",
+    "alt.profile": "Retrato de Reiber Lozano",
+    "projects.sourceCode": "Código fuente de",
 
     "projects.filters.all": "Todos",
+    "projects.filters.data": "Ingeniería de datos",
     "projects.filters.ai": "AI",
     "projects.filters.ml": "Data/ML",
     "projects.filters.client": "Cliente real",
@@ -94,14 +126,17 @@ export const translations = {
     "projects.hideDetails": "Ocultar detalles",
     "projects.screenshotSoon": "Screenshot próximamente",
 
-    "projects.gmailbot.name": "AI Gmail Bot",
-    "projects.gmailbot.description": "Sistema NLP con RAG para recuperar historial de emails, construir contexto relevante y generar respuestas con GPT-4o. Enfocado en embeddings, ranking de contexto y calidad de respuesta.",
+    "projects.procurement.name": "ProcureTrack · Ingesta de SAM.gov",
+    "projects.procurement.description": "Prototipo de inteligencia de licitaciones que ingesta oportunidades desde la API oficial de SAM.gov, transforma registros y los carga en PostgreSQL para exponerlos en una API REST y relacionarlos con alertas. La autenticación de usuarios y las fuentes secundarias siguen en desarrollo.",
 
-    "projects.n8npipeline.name": "Video Pipeline EZpermitsTX",
-    "projects.n8npipeline.description": "Pipeline de procesamiento de video para firma de permisos en Houston. Usa Whisper via fal.ai para speech-to-text, extracción de captions y generación de texto a partir de transcripciones.",
+    "projects.gmailbot.name": "AI Gmail Bot",
+    "projects.gmailbot.description": "Flujo activado por eventos de Google Cloud Pub/Sub que consulta Gmail mediante OAuth, recupera contexto con RAG y genera borradores con modelos de lenguaje. El repositorio también incluye una utilidad Python para extraer datos de reportes PDF hacia hojas de cálculo.",
+
+    "projects.n8npipeline.name": "Video Pipeline de Contenidos",
+    "projects.n8npipeline.description": "Pipeline de procesamiento de video con Whisper y fal.ai para transcripción, extracción de captions y generación de texto a partir del audio.",
 
     "projects.cantrack.name": "CanTrack CRM",
-    "projects.cantrack.description": "CRM con inteligencia de leads. Playwright extrae datos, Gemini analiza señales del perfil y Groq soporta respuestas de baja latencia. Enfocado en enriquecimiento, scoring y análisis asistido por LLM.",
+    "projects.cantrack.description": "CRM para gestionar ofertas, empresas y campañas. Combina una interfaz React/TypeScript, API Express y PostgreSQL con extracción mediante Playwright, enriquecimiento asistido por Gemini y Groq, y un servicio Python/FastAPI para optimizar rutas.",
 
     "projects.crm.name": "CRM EZpermitsTX",
     "projects.crm.description": "CRM full-stack para firma de asesoría legal en Houston, TX especializada en permisos de construcción. Centraliza 200+ leads, elimina hojas de cálculo y genera rutas optimizadas con mapas interactivos para visitas de campo. Stack: React, TypeScript, PostgreSQL y Drizzle ORM.",
@@ -110,7 +145,7 @@ export const translations = {
     "projects.pet.description": "Plataforma integral para clínicas veterinarias. Gestiona citas, historias clínicas digitales, PQRS y métricas de operación en un dashboard. Sesiones con Redis, autenticación con JWT + refresh tokens y acceso por roles.",
     
     "projects.smartflow.name": "SmartFlow",
-    "projects.smartflow.description": "Plataforma web de SmartFlow, startup propia enfocada en soluciones digitales con IA. Presenta servicios basados en datos, captura leads, ofrece soporte multilenguaje y analítica de conversiones. Arquitectura JAMstack con backend Node.js y PostgreSQL.",
+    "projects.smartflow.description": "Trabajo de ingeniería de datos y automatización con Python y n8n: extracción, clasificación y carga de datos en PostgreSQL, integración de APIs y webhooks, y automatización de interacciones con ChatGPT y WhatsApp Business.",
     
     "projects.calculadora.name": "Calculadora de Nómina",
     "projects.calculadora.description": "Aplicación web que automatiza el cálculo de nómina de conductores en Colombia, interpretando códigos de turnos y aplicando recargos, deducciones legales y eventos especiales para generar un resultado neto preciso y transparente. Funciona completamente en el navegador, sin bases de datos, ofreciendo rapidez, exactitud y facilidad de uso.",
@@ -119,16 +154,16 @@ export const translations = {
     "projects.login.description": "Plantilla web desarrollada con React y TypeScript que proporciona una base sólida para sistemas de autenticación. Incluye formularios de inicio de sesión y registro con validación avanzada, componentes reutilizables y una arquitectura modular lista para integrarse con cualquier backend, facilitando el desarrollo rápido de interfaces modernas y escalables.",
     
     "projects.portfolio.name": "Portfolio Website",
-    "projects.portfolio.description": "Sitio web full-stack desarrollado como portafolio profesional para presentar proyectos, experiencia y habilidades técnicas. Integra diseño responsive, soporte bilingüe, temática oscura moderna y formulario de contacto, ofrece experiencia fluida y optimizada para posicionamiento web y presentación profesional.",
+    "projects.portfolio.description": "Sitio de una sola página desarrollado con React y Vite para presentar experiencia y proyectos. Incluye diseño adaptable, contenido bilingüe, tema oscuro y claro, formulario de contacto y metadatos para buscadores.",
 
-    "projects.desercion.name": "ML Predictor de Deserción Estudiantil",
-    "projects.desercion.description": "Modelo predictivo basado en algoritmos de clasificación y minería de datos educativos para identificar estudiantes en riesgo de deserción. Implementé el ciclo completo de MLOps: limpieza y preprocesamiento con Pandas y NumPy, hasta evaluación de métricas de desempeño.",
+    "projects.desercion.name": "Plataforma de permanencia estudiantil",
+    "projects.desercion.description": "Proyecto académico de analítica estudiantil que evaluó un modelo LightGBM y agentes generativos con revisión humana usando datos sintéticos. El artículo reporta un AUC-ROC de 0,67–0,69 en cohortes sintéticas; los resultados no validan el desempeño con estudiantes reales ni el uso en producción.",
 
     "projects.avatar.name": "Avatar IA Generativa para Consultas Académicas",
-    "projects.avatar.description": "Avatar basado en IA Generativa para automatizar el acompañamiento académico. Integré LLMs con bases de datos universitarias mediante flujos RAG, garantizando respuestas precisas y contextualizadas para estudiantes y docentes.",
+    "projects.avatar.description": "Avatar conversacional para consultas bibliográficas y acompañamiento académico. Integré modelos de lenguaje con una base de conocimiento universitaria mediante recuperación RAG para organizar fuentes y contexto en las respuestas.",
 
-    "projects.n8nauto.name": "Automatización Inteligente con n8n y ChatGPT",
-    "projects.n8nauto.description": "Flujos inteligentes con n8n y Python para extracción, clasificación y gestión de datos desde fuentes externas. Integré ChatGPT API con WhatsApp Business para automatizar interacciones y optimicé consultas PostgreSQL con APIs REST eficientes.",
+    "projects.n8nauto.name": "Automatización de contenidos con n8n e IA",
+    "projects.n8nauto.description": "Flujo de más de 25 nodos para extraer datos, generar texto e imágenes y publicar contenido en Facebook e Instagram mediante Meta Graph API. Incluye reintentos y manejo de errores.",
 
     "education.software.title": "Ingeniería de Software",
     "education.software.institution": "Fundación Universitaria María Cano",
@@ -177,11 +212,15 @@ export const translations = {
     "languages.english.level": "B1",
 
     "languages.portuguese.name": "Portugués",
-    "languages.portuguese.level": "B1"
+    "languages.portuguese.level": "Básico"
   },
 
   en: {
+    "nav.main": "Main navigation",
+    "nav.menu": "Open menu",
+    "nav.toggleLanguage": "Change language",
     "nav.about": "About",
+    "nav.experience": "Experience",
     "nav.education": "Education",
     "nav.work": "Projects",
     "nav.certifications": "Certifications",
@@ -189,9 +228,8 @@ export const translations = {
     "nav.contact": "Contact",
 
     "hero.greeting": "Hi, I'm",
-    "hero.subtitle1": "Software engineer focused on web development.",
-    "hero.subtitle2": "Interested in AI and machine learning.",
-    "hero.bio": "I build intelligent systems with AI, data, and robust software.",
+    "hero.subtitle1": "Software Engineer",
+    "hero.subtitle2": "AI · Machine Learning · Data Engineering",
     "hero.downloadCv": "Download CV",
     "hero.available": "Available",
     "hero.photoPlaceholder": "Your photo",
@@ -199,8 +237,9 @@ export const translations = {
     "about.sub": "Introduction",
     "about.title": "Overview.",
     "about.body":
-      "I am positioning my profile around applied artificial intelligence, machine learning, and data science. I build systems that combine models, data, and web interfaces to turn scattered information into decisions, predictions, and usable products. I work end to end across data analysis, backend, AI APIs, frontend, and deployment.",
+      "I am Reiber Lozano, a Software Engineer and Data Engineer at Accenture Colombia. I focus on data ingestion, transformation, quality, and governance with Python, Spark SQL, AWS, and Airflow. I also build AI and machine learning solutions for data products.",
 
+    "services.dataEngineering": "Data Engineering",
     "services.softwareEngineering": "Software Engineering",
     "services.frontend": "Frontend Development",
     "services.backend": "Backend Development",
@@ -208,16 +247,41 @@ export const translations = {
 
     "work.sub": "My work",
     "work.title": "Projects.",
-    "tech.title": "Technologies.",
-    "aistack.sub": "Machine Learning & Data Science",
-    "aistack.title": "AI stack",
-    "aistack.body": "My focus is building AI solutions on solid data foundations: cleaning, analysis, embeddings, RAG, supervised models, inference APIs, and dashboards for evaluating results.",
+    "experience.sub": "Background",
+    "experience.title": "Professional experience.",
+    "experience.accenture.title": "Data Engineer",
+    "experience.accenture.organization": "Accenture Colombia · Medellín",
+    "experience.accenture.period": "July 2026 – present",
+    "experience.accenture.description":
+      "I contribute to enterprise data engineering and data governance initiatives in the cloud.",
+    "experience.accenture.point1":
+      "I develop data ingestion and transformation flows with Python and Spark SQL, and contribute to orchestration with Apache Airflow (MWAA).",
+    "experience.accenture.point2":
+      "I work with AWS services for data cataloging and governance, monitoring, and pipeline operations.",
+    "experience.accenture.point3":
+      "I contribute to testing, documentation, requirements clarification, and knowledge transfer.",
+    "experience.smartflow.title": "Data Engineering and Automation",
+    "experience.smartflow.organization": "Smart Flow · projects",
+    "experience.smartflow.period": "January 2025 – present",
+    "experience.smartflow.description":
+      "I design automations and data flows to reduce manual work and connect services.",
+    "experience.smartflow.point1":
+      "I built Python and n8n ETL processes to extract, classify, and load information into PostgreSQL.",
+    "experience.smartflow.point2":
+      "I integrated REST APIs, webhooks, and the ChatGPT API with WhatsApp Business.",
+    "tech.sub": "Primary specialty",
+    "tech.title": "Data Engineering and Technologies.",
+    "tech.dataEngineeringLabel": "Data ingestion, ETL, orchestration, and governance",
+    "tech.supportingLabel": "Supporting software development stack",
+    "aistack.sub": "Complementary specialization",
+    "aistack.title": "Machine Learning and Applied AI",
+    "aistack.body": "I complement data engineering with analytics and machine learning: dataset preparation, model evaluation, RAG, and inference APIs, with attention to the quality and traceability of results.",
     "aistack.workflow.modeling": "Modeling and evaluation",
     "aistack.workflow.rag": "RAG and embeddings",
     "aistack.workflow.analytics": "Data analysis and visualization",
     "aistack.workflow.deployment": "Inference APIs and deployment",
     "work.body":
-      "A curated set of real systems and owned products where I apply AI, data analysis, RAG, information enrichment, and full-stack platforms. Each card highlights the problem, stack, and technical or business impact.",
+      "Projects in data engineering and analytics: API ingestion, ETL processes, data quality, orchestration, and products that turn information into business tools. AI and full-stack development complement this specialty.",
 
     "contact.sub": "Get in touch",
     "contact.title": "Contact.",
@@ -264,8 +328,11 @@ export const translations = {
     "alt.projectImage": "Project image",
     "alt.sourceCode": "Source code",
     "alt.feedback": "Feedback by",
+    "alt.profile": "Portrait of Reiber Lozano",
+    "projects.sourceCode": "Source code for",
 
     "projects.filters.all": "All",
+    "projects.filters.data": "Data Engineering",
     "projects.filters.ai": "AI",
     "projects.filters.ml": "Data/ML",
     "projects.filters.client": "Real client",
@@ -275,14 +342,17 @@ export const translations = {
     "projects.hideDetails": "Hide details",
     "projects.screenshotSoon": "Screenshot coming soon",
 
-    "projects.gmailbot.name": "AI Gmail Bot",
-    "projects.gmailbot.description": "NLP system with RAG to retrieve email history, build relevant context, and generate replies with GPT-4o. Focused on embeddings, context ranking, and response quality.",
+    "projects.procurement.name": "ProcureTrack · SAM.gov Ingestion",
+    "projects.procurement.description": "A bid-intelligence prototype that ingests opportunities from the official SAM.gov API, transforms records, and loads them into PostgreSQL for a REST API and alert matching. User authentication and secondary sources are still in development.",
 
-    "projects.n8npipeline.name": "Video Pipeline EZpermitsTX",
-    "projects.n8npipeline.description": "Video processing pipeline for a Houston permitting firm. Uses Whisper via fal.ai for speech-to-text, caption extraction, and text generation from transcriptions.",
+    "projects.gmailbot.name": "AI Gmail Bot",
+    "projects.gmailbot.description": "An event-triggered workflow using Google Cloud Pub/Sub that accesses Gmail with OAuth, retrieves context with RAG, and generates drafts with language models. The repository also includes a Python utility for extracting data from PDF reports into spreadsheets.",
+
+    "projects.n8npipeline.name": "Content Video Pipeline",
+    "projects.n8npipeline.description": "A video processing pipeline using Whisper and fal.ai to transcribe audio, extract captions, and generate text from recordings.",
 
     "projects.cantrack.name": "CanTrack CRM",
-    "projects.cantrack.description": "CRM with lead intelligence. Playwright extracts data, Gemini analyzes profile signals, and Groq supports low-latency responses. Focused on enrichment, scoring, and LLM-assisted analysis.",
+    "projects.cantrack.description": "A CRM for managing opportunities, companies, and campaigns. It combines a React/TypeScript interface, Express API, and PostgreSQL with Playwright extraction, Gemini and Groq-assisted enrichment, and a Python/FastAPI service for route optimization.",
 
     "projects.crm.name": "CRM EZpermitsTX",
     "projects.crm.description": "Full-stack CRM for a Houston, TX legal advisory firm specializing in construction permits. Centralizes 200+ leads, eliminates spreadsheets, and generates optimized field visit routes via interactive maps. Stack: React, TypeScript, PostgreSQL, and Drizzle ORM.",
@@ -291,7 +361,7 @@ export const translations = {
     "projects.pet.description": "End-to-end platform for veterinary clinics. Manages appointments, digital medical records, complaints, and operational metrics on a single dashboard. Redis sessions, JWT with refresh tokens, and role-based access.",
     
     "projects.smartflow.name": "SmartFlow",
-    "projects.smartflow.description": "Web platform for SmartFlow, my own startup focused on AI-powered digital solutions. Presents data-driven services, captures leads, supports multiple languages, and tracks conversion analytics. JAMstack architecture with Node.js backend and PostgreSQL.",
+    "projects.smartflow.description": "Data engineering and automation work with Python and n8n: extracting, classifying, and loading data into PostgreSQL, integrating APIs and webhooks, and automating interactions with ChatGPT and WhatsApp Business.",
     
     "projects.calculadora.name": "Payroll Calculator",
     "projects.calculadora.description": "Web application that automates payroll calculation for drivers in Colombia, interpreting shift codes and applying surcharges, legal deductions, and special events to generate a precise and transparent net result. It runs completely in the browser, without databases, offering speed, accuracy, and ease of use.",
@@ -300,16 +370,16 @@ export const translations = {
     "projects.login.description": "Web template developed with React and TypeScript that provides a solid foundation for authentication systems. It includes login and registration forms with advanced validation, reusable components, and a modular architecture ready to integrate with any backend, facilitating rapid development of modern and scalable interfaces.",
     
     "projects.portfolio.name": "Portfolio Website",
-    "projects.portfolio.description": "Full-stack website developed as a professional portfolio to present projects, experience, and technical skills. It integrates responsive design, bilingual support, modern dark theme, and contact form, offering a fluid experience optimized for web positioning and professional presentation.",
+    "projects.portfolio.description": "A single-page website built with React and Vite to present experience and projects. It includes a responsive layout, bilingual content, light and dark themes, a contact form, and search metadata.",
 
-    "projects.desercion.name": "Student Dropout ML Predictor",
-    "projects.desercion.description": "Predictive model using classification algorithms and educational data mining to identify students at risk of dropout. Implemented the full MLOps cycle: data cleaning and preprocessing with Pandas and NumPy, through performance metric evaluation.",
+    "projects.desercion.name": "Student Retention Platform",
+    "projects.desercion.description": "An academic student analytics project that evaluated a LightGBM model and generative agents with human review using synthetic data. The paper reports an AUC-ROC of 0.67–0.69 on synthetic cohorts; these results do not validate performance on real students or production use.",
 
     "projects.avatar.name": "Generative AI Academic Avatar",
-    "projects.avatar.description": "Generative AI-based avatar to automate academic support. Integrated LLMs with university databases via RAG flows, ensuring accurate and contextualized responses for students and faculty.",
+    "projects.avatar.description": "A conversational avatar for bibliographic queries and academic support. I integrated language models with a university knowledge base using RAG retrieval to organize source material and context for responses.",
 
-    "projects.n8nauto.name": "Intelligent Automation with n8n & ChatGPT",
-    "projects.n8nauto.description": "Intelligent n8n and Python flows for data extraction, classification, and management from external sources. Integrated ChatGPT API with WhatsApp Business to automate interactions and optimized PostgreSQL queries with efficient REST APIs.",
+    "projects.n8nauto.name": "Content Automation with n8n and AI",
+    "projects.n8nauto.description": "A 25+ node workflow for data extraction, text and image generation, and publishing to Facebook and Instagram through Meta Graph API. It includes retries and error handling.",
 
     "education.software.title": "Software Engineering",
     "education.software.institution": "María Cano University Foundation",
@@ -358,6 +428,6 @@ export const translations = {
     "languages.english.level": "B1",
 
     "languages.portuguese.name": "Portuguese",
-    "languages.portuguese.level": "B1"
+    "languages.portuguese.level": "Basic"
   },
 };

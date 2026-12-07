@@ -1,4 +1,3 @@
-import { StarsCanvas } from './canvas';
 import Hero from "./Hero";
 import Navbar from "./Navbar";
 import About from "./About";
@@ -7,9 +6,9 @@ import AIStack from "./AIStack";
 import Works from "./Works";
 import Contact from "./Contact";
 import Education from "./Education";
+import Experience from "./Experience";
 import Certifications from "./Certifications";
 import Languages from "./Languages";
-import CanvasLoader from "./Loader";
 
 export {
   Hero,
@@ -19,9 +18,8 @@ export {
   AIStack,
   Works,
   Education,
+  Experience,
   Certifications,
   Languages,
   Contact,
-  CanvasLoader,
-  StarsCanvas,
 };

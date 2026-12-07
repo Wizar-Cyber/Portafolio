@@ -1,17 +1,100 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" sizes="512x512" />
-    <link rel="icon" type="image/png" href="/logo.png" sizes="256x256" />
-    <link rel="icon" type="image/png" href="/logo.png" sizes="128x128" />
-    <link rel="icon" type="image/png" href="/logo.png" sizes="64x64" />
-    <link rel="icon" type="image/png" href="/logo.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="/logo.png" sizes="16x16" />
-    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reiber Lozano | Portfolio</title>
 
+    <!-- SEO principal -->
+    <title>Reiber Lozano | Ingeniería de Software, IA, Machine Learning y Data Engineering</title>
+    <meta
+      name="description"
+      content="Portafolio profesional de Reiber Lozano: Ingeniería de Software, inteligencia artificial, machine learning e ingeniería de datos. Experiencia con Python, Spark SQL, AWS y Airflow."
+    />
+    <meta name="author" content="Reiber Lozano" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050816" />
+
+    <!-- URL canónica -->
+    <link rel="canonical" href="https://reiber.netlify.app/" />
+
+    <!-- Open Graph: compartir en redes sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Reiber Lozano | Portafolio profesional" />
+    <meta
+      property="og:description"
+      content="Ingeniería de Software | IA | Machine Learning | Data Engineering"
+    />
+    <meta property="og:url" content="https://reiber.netlify.app/" />
+    <meta property="og:site_name" content="Reiber Lozano" />
+    <meta property="og:image" content="https://reiber.netlify.app/logo.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Monograma de Reiber Lozano" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Reiber Lozano | Portafolio profesional" />
+    <meta
+      name="twitter:description"
+      content="Ingeniería de Software | IA | Machine Learning | Data Engineering"
+    />
+    <meta name="twitter:image" content="https://reiber.netlify.app/logo.png" />
+    <meta name="twitter:image:alt" content="Monograma de Reiber Lozano" />
+
+    <!-- Identidad profesional estructurada -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://reiber.netlify.app/#website",
+            "name": "Reiber Lozano",
+            "url": "https://reiber.netlify.app/",
+            "inLanguage": "es-CO",
+            "mainEntity": {
+              "@id": "https://reiber.netlify.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://reiber.netlify.app/#person",
+            "name": "Reiber Lozano",
+            "alternateName": "Reiber David Lozano Romero",
+            "url": "https://reiber.netlify.app/",
+            "jobTitle": "Ingeniero de Software e Ingeniero de Datos",
+            "sameAs": [
+              "https://github.com/Wizar-Cyber",
+              "https://www.linkedin.com/in/reiberlozano/"
+            ],
+            "knowsAbout": [
+              "Ingeniería de Software",
+              "Inteligencia Artificial",
+              "Machine Learning",
+              "Ingeniería de Datos",
+              "ETL/ELT",
+              "Spark SQL",
+              "Apache Airflow",
+              "AWS",
+              "Gobierno de datos",
+              "Analítica de datos",
+              "Desarrollo de software",
+              "Python",
+              "Power BI",
+              "PostgreSQL"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/logo.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Fuentes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,6 +102,7 @@
       rel="stylesheet"
     />
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

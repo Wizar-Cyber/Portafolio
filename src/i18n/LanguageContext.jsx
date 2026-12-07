@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { translations } from "./translations";
 
@@ -9,6 +9,10 @@ export const LanguageProvider = ({ children }) => {
     const saved = localStorage.getItem("lang");
     return saved === "es" || saved === "en" ? saved : "es";
   });
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const value = useMemo(() => {
     const t = (key) => translations[language]?.[key] ?? translations.es?.[key] ?? key;

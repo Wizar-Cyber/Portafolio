@@ -24,6 +24,10 @@ export const navLinks = [
     titleKey: "nav.about",
   },
   {
+    id: "experience",
+    titleKey: "nav.experience",
+  },
+  {
     id: "work",
     titleKey: "nav.work",
   },
@@ -47,12 +51,12 @@ export const navLinks = [
 
 const services = [
   {
-    titleKey: "services.softwareEngineering",
+    titleKey: "services.dataEngineering",
     icon: web,
   },
   {
-    titleKey: "services.frontend",
-    icon: mobile,
+    titleKey: "services.softwareEngineering",
+    icon: web,
   },
   {
     titleKey: "services.backend",
@@ -196,30 +200,46 @@ const technologies = [
 
 const projects = [
   {
+    nameKey: "projects.procurement.name",
+    descriptionKey: "projects.procurement.description",
+    type: "Data Engineering · Public Data",
+    isFeatured: true,
+    tags: [
+      { name: "sam.gov-api" },
+      { name: "etl" },
+      { name: "postgresql" },
+      { name: "node.js" },
+      { name: "incremental-ingestion" },
+    ],
+    visual: "procurement",
+    metrics: ["Official SAM.gov API", "Incremental ingestion", "PostgreSQL + alert matching"],
+    source_code_link: "https://github.com/Wizar-Cyber/procurement-platform",
+  },
+
+  {
     nameKey: "projects.gmailbot.name",
     descriptionKey: "projects.gmailbot.description",
-    type: "AI · RAG · NLP",
-    isFeatured: true,
+    type: "AI · RAG · Automation",
     isClient: false,
     tags: [
-      { name: "python" },
+      { name: "typescript" },
+      { name: "google-cloud-pubsub" },
+      { name: "gmail-api" },
+      { name: "oauth" },
       { name: "gpt-4o" },
-      { name: "langchain" },
       { name: "rag" },
-      { name: "embeddings" },
-      { name: "fastapi" },
+      { name: "python" },
+      { name: "pdf-to-sheets" },
     ],
     visual: "gmail",
-    metrics: ["RAG retrieval", "Context ranking", "LLM response quality"],
+    metrics: ["Pub/Sub event processing", "Gmail API + OAuth", "PDF-to-Sheets utility"],
     source_code_link: "https://github.com/Wizar-Cyber/ai-gmail-bot.git",
   },
 
   {
     nameKey: "projects.n8npipeline.name",
     descriptionKey: "projects.n8npipeline.description",
-    type: "AI · Speech-to-Text",
-    isClient: true,
-    clientBadge: "EZpermitsTX · Houston TX",
+    type: "Automation · Speech-to-Text",
     tags: [
       { name: "n8n" },
       { name: "fal.ai" },
@@ -290,37 +310,36 @@ const projects = [
   {
     nameKey: "projects.smartflow.name",
     descriptionKey: "projects.smartflow.description",
-    type: "Full-Stack · AI Product",
+    type: "Data · Automation",
     isClient: false,
-    isOwn: true,
     tags: [
-      { name: "react" },
-      { name: "typescript" },
-      { name: "nodejs" },
+      { name: "python" },
+      { name: "n8n" },
       { name: "postgresql" },
-      { name: "tailwind" },
-      { name: "analytics" },
+      { name: "rest-api" },
+      { name: "webhooks" },
+      { name: "whatsapp-business" },
     ],
     visual: "smartflow",
-    metrics: ["AI product strategy", "Data capture", "Conversion analytics"],
+    metrics: ["ETL/ELT", "API integrations", "Workflow automation"],
     source_code_link: "https://github.com/Wizar-Cyber/SmartFlow.git",
   },
 
   {
     nameKey: "projects.desercion.name",
     descriptionKey: "projects.desercion.description",
-    type: "ML · MLOps · Education",
+    type: "ML · Responsible AI · Research",
     tags: [
       { name: "python" },
-      { name: "pandas" },
-      { name: "numpy" },
-      { name: "scikit-learn" },
-      { name: "classification" },
-      { name: "mlops" },
+      { name: "lightgbm" },
+      { name: "azure-ml" },
+      { name: "azure-openai" },
+      { name: "synthetic-data" },
+      { name: "human-review" },
     ],
     visual: "desercion",
-    metrics: ["Predictive modeling", "MLOps pipeline", "Educational data mining"],
-    source_code_link: "",
+    metrics: ["Synthetic cohorts: 5k–100k", "AUC-ROC: 0.67–0.69", "No model promoted"],
+    source_code_link: "https://github.com/Wizar-Cyber/FUMC_Analytic-Core",
   },
 
   {
@@ -343,7 +362,6 @@ const projects = [
     nameKey: "projects.n8nauto.name",
     descriptionKey: "projects.n8nauto.description",
     type: "AI · Automation · n8n",
-    isOwn: true,
     tags: [
       { name: "n8n" },
       { name: "python" },

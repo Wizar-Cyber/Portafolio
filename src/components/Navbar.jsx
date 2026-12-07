@@ -65,13 +65,15 @@ const Navbar = ({ isDark, onToggleTheme }) => {
   const toggleLanguage = () => setLanguage(language === "es" ? "en" : "es");
 
   return (
-    <nav
-      className={`fixed left-0 top-0 z-50 flex h-14 w-full items-center transition-all duration-300 ${
-        scrolled
-          ? "border-b border-flow-border bg-flow-bg/85 backdrop-blur-md"
-          : "bg-transparent"
-      }`}
-    >
+    <header>
+      <nav
+        aria-label={t("nav.main")}
+        className={`fixed left-0 top-0 z-50 flex h-14 w-full items-center transition-all duration-300 ${
+          scrolled
+            ? "border-b border-flow-border bg-flow-bg/85 backdrop-blur-md"
+            : "bg-transparent"
+        }`}
+      >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 sm:px-16">
         <Link
           to="/"
@@ -82,11 +84,11 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          &lt;SF/&gt;
+          Reiber Lozano
         </Link>
 
-        <div className="hidden items-center gap-6 md:flex">
-          <ul className="flex list-none items-center gap-7">
+        <div className="hidden items-center gap-6 lg:flex">
+          <ul className="flex list-none items-center gap-4">
             {navLinks.map((nav) => (
               <li key={nav.id}>
                 <a
@@ -105,7 +107,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
           </ul>
 
           <div className="flex items-center gap-2">
-            <IconButton label="Toggle language" onClick={toggleLanguage}>
+            <IconButton label={`${language === "es" ? "EN" : "ES"} — ${t("nav.toggleLanguage")}`} onClick={toggleLanguage}>
               {language === "es" ? "EN" : "ES"}
             </IconButton>
             <IconButton
@@ -125,8 +127,8 @@ const Navbar = ({ isDark, onToggleTheme }) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
-          <IconButton label="Toggle language" onClick={toggleLanguage}>
+        <div className="flex items-center gap-2 lg:hidden">
+          <IconButton label={`${language === "es" ? "EN" : "ES"} — ${t("nav.toggleLanguage")}`} onClick={toggleLanguage}>
             {language === "es" ? "EN" : "ES"}
           </IconButton>
           <IconButton
@@ -143,7 +145,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
               </svg>
             )}
           </IconButton>
-          <IconButton label="Menu" onClick={() => setOpen((value) => !value)}>
+          <IconButton label={t("nav.menu")} onClick={() => setOpen((value) => !value)}>
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d={open ? "M6 18 18 6M6 6l12 12" : "M4 7h16M4 12h16M4 17h16"} />
             </svg>
@@ -152,7 +154,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
       </div>
 
       <div
-        className={`fixed inset-0 top-14 z-40 bg-flow-bg/95 backdrop-blur-md transition-opacity duration-200 md:hidden ${
+        className={`fixed inset-0 top-14 z-40 bg-flow-bg/95 backdrop-blur-md transition-opacity duration-200 lg:hidden ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -174,7 +176,8 @@ const Navbar = ({ isDark, onToggleTheme }) => {
           ))}
         </div>
       </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

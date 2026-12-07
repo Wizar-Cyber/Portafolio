@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reiber.netlify.app/sitemap.xml

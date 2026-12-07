@@ -19,7 +19,7 @@ const SectionHeader = ({ eyebrow, title }) => (
 );
 
 const icons = [
-  <path key="globe" strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 1 0 0-18m0 18a9 9 0 1 1 0-18m0 18c2.5-2.4 4-5.5 4-9s-1.5-6.6-4-9m0 18c-2.5-2.4-4-5.5-4-9s1.5-6.6 4-9M3.6 9h16.8M3.6 15h16.8" />,
+  <path key="database" strokeLinecap="round" strokeLinejoin="round" d="M12 3c-4.4 0-8 .9-8 2s3.6 2 8 2 8-.9 8-2-3.6-2-8-2ZM4 5v5c0 1.1 3.6 2 8 2s8-.9 8-2V5M4 10v5c0 1.1 3.6 2 8 2s8-.9 8-2v-5m-16 5v4c0 1.1 3.6 2 8 2s8-.9 8-2v-4" />,
   <path key="monitor" strokeLinecap="round" strokeLinejoin="round" d="M4 5h16v11H4zM8 21h8M12 16v5" />,
   <path key="server" strokeLinecap="round" strokeLinejoin="round" d="M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01" />,
   <path key="brain" strokeLinecap="round" strokeLinejoin="round" d="M9 4a3 3 0 0 0-3 3v1a3 3 0 0 0-2 5.2A3 3 0 0 0 7 18h1a4 4 0 0 0 4-4V7a3 3 0 0 0-3-3Zm6 0a3 3 0 0 1 3 3v1a3 3 0 0 1 2 5.2A3 3 0 0 1 17 18h-1a4 4 0 0 1-4-4V7a3 3 0 0 1 3-3Z" />,

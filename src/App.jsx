@@ -1,12 +1,48 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 
 import { LanguageProvider } from "./i18n/LanguageContext";
-import { About, AIStack, Certifications, Contact, Education, Hero, Languages, Navbar, Tech, Works } from "./components";
+import { About, AIStack, Certifications, Contact, Education, Experience, Hero, Languages, Navbar, Tech, Works } from "./components";
 
 const StarsCanvas = lazy(() =>
   import("./components/canvas").then((module) => ({ default: module.StarsCanvas }))
 );
+
+const DeferredStarsCanvas = () => {
+  const containerRef = useRef(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={containerRef}>
+      {isNearViewport && (
+        <Suspense fallback={null}>
+          <StarsCanvas />
+        </Suspense>
+      )}
+    </div>
+  );
+};
 
 const App = () => {
   const [theme, setTheme] = useState(() => {
@@ -44,6 +80,7 @@ const App = () => {
           <main className="relative z-10">
             <Hero />
             <About />
+            <Experience />
             <Tech />
             <AIStack />
             <Works />
@@ -52,9 +89,7 @@ const App = () => {
             <Languages />
             <div className="relative z-0">
               <Contact />
-              <Suspense fallback={null}>
-                <StarsCanvas />
-              </Suspense>
+              <DeferredStarsCanvas />
             </div>
           </main>
         </div>

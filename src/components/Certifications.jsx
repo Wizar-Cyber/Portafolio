@@ -32,13 +32,15 @@ const issuerIcon = (issuer) => {
 
 const CertificationCard = ({ index, item, viewLabel, t }) => {
   const issuer = t(item.issuerKey);
+  const rowOffset =
+    index === 3 ? "lg:col-start-2" : index === 4 ? "lg:col-start-4" : "";
 
   return (
     <motion.div
       variants={fadeIn("up", "spring", index * 0.08, 0.55)}
-      className="flex items-start gap-4 rounded-[10px] border border-flow-border bg-flow-surface p-5 transition-colors duration-150 hover:border-flow-accent/25"
+      className={`flex items-start gap-4 rounded-[10px] border border-flow-border bg-flow-surface p-5 transition-colors duration-150 hover:border-flow-accent/25 lg:col-span-2 ${rowOffset}`}
     >
-      <div className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg border border-flow-border bg-flow-bg">
+      <div aria-hidden="true" className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-lg border border-flow-border bg-flow-bg">
         {issuerIcon(issuer)}
       </div>
 
@@ -71,7 +73,7 @@ const Certifications = () => {
     <>
       <SectionHeader eyebrow={t("certifications.sub")} title={t("certifications.title")} />
 
-      <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-6">
         {certifications.map((item, index) => (
           <CertificationCard
             key={`certification-${index}`}

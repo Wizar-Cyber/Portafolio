@@ -68,10 +68,10 @@ const Hero = () => {
             </span>
           </motion.h1>
 
-          <div className="mt-4 font-mono text-base text-flow-muted">
-            <TypeLine text="Software Engineer" delay={0.9} />
+          <div className="mt-4 font-mono text-[12px] text-flow-muted sm:text-base">
+            <TypeLine text={t("hero.subtitle1")} delay={0.9} />
             <div className="flex">
-              <TypeLine text="AI Automation Developer" delay={1.7} />
+              <TypeLine text={t("hero.subtitle2")} delay={1.7} />
               <motion.span
                 className="ml-1 text-flow-accent animate-cursor-blink"
                 initial={{ opacity: 0 }}
@@ -83,15 +83,6 @@ const Hero = () => {
             </div>
           </div>
 
-          <motion.p
-            className="mt-6 max-w-[440px] font-body text-[17px] leading-8 text-flow-muted"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.2, duration: 0.4 }}
-          >
-            {t("hero.bio")}
-          </motion.p>
-
           <motion.div
             className="mt-8 flex flex-wrap gap-3"
             initial={{ opacity: 0, y: 16 }}
@@ -101,7 +92,7 @@ const Hero = () => {
             <a
               href="https://www.linkedin.com/in/reiberlozano/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex h-[38px] items-center rounded-md bg-flow-accent px-5 font-mono text-[13px] font-semibold text-flow-bg shadow-amber-sm transition-colors hover:bg-flow-dim"
             >
               LinkedIn
@@ -109,7 +100,7 @@ const Hero = () => {
             <a
               href="https://github.com/Wizar-Cyber"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex h-[38px] items-center rounded-md border border-flow-border px-5 font-mono text-[13px] text-flow-text transition-colors hover:border-flow-accent hover:text-flow-accent"
             >
               GitHub
@@ -140,10 +131,11 @@ const Hero = () => {
           <div className="relative h-[390px] w-[280px] rounded-lg border border-flow-border bg-flow-surface/20 p-3 transition-all duration-300 hover:border-flow-accent/50 hover:shadow-amber-md sm:h-[420px] sm:w-[320px]">
             <img
               src={profile}
-              alt="Reiber Lozano"
+              alt={t("alt.profile")}
               width="320"
               height="420"
-              className="h-full w-full object-contain object-bottom"
+              decoding="async"
+              className="h-full w-full object-cover object-center drop-shadow-[0_0_18px_rgba(240,165,0,0.1)]"
             />
             <div className="absolute -bottom-4 right-4 flex items-center gap-2 rounded-md border border-flow-border bg-flow-bg/95 px-3 py-2 shadow-amber-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
