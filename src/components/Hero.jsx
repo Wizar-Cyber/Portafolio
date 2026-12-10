@@ -106,6 +106,14 @@ const Hero = () => {
               GitHub
             </a>
             <a
+              href="https://www.instagram.com/ripreverse/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-[38px] items-center rounded-md border border-flow-border px-5 font-mono text-[13px] text-flow-text transition-colors hover:border-flow-accent hover:text-flow-accent"
+            >
+              Instagram
+            </a>
+            <a
               href="/CV_Reiber_Lozano.pdf"
               download
               className="inline-flex h-[38px] items-center rounded-md border border-flow-border px-5 font-mono text-[13px] text-flow-text transition-colors hover:border-flow-accent hover:text-flow-accent"

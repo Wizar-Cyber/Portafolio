@@ -195,6 +195,14 @@ const Contact = () => {
               </svg>
               Wizar-Cyber
             </a>
+            <a href="https://www.instagram.com/ripreverse/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 font-body text-sm text-flow-text transition-colors hover:text-flow-accent hover:underline">
+              <svg className="h-4 w-4 flex-shrink-0 text-flow-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect width="18" height="18" x="3" y="3" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              ripreverse
+            </a>
             <div className="flex items-center gap-3 font-body text-sm text-flow-text">
               <ContactIcon>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11z" />
